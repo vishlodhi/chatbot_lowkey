@@ -2,7 +2,8 @@ import { io } from "socket.io-client";
 
 // Undefined connects to the current page origin so Vite proxies /socket.io
 // automatically across localhost, LAN, and Tailscale IPs.
-const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || undefined;
+const SOCKET_URL =
+  (import.meta.env.VITE_SOCKET_URL || "").trim().replace(/\/+$/, "") || undefined;
 
 /**
  * Single shared Socket.IO client instance kept separate from UI components.
